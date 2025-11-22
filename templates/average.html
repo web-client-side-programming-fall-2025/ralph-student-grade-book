@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Averages</title>
+</head>
+<body>
+    <h1>Average Grades</h1>
+
+    {% if averages %}
+        <table border="1">
+            <tr>
+                <th>Student</th>
+                <th>Average Grade</th>
+            </tr>
+            {% for s, avg in averages.items() %}
+                <tr>
+                    <td>{{ s }}</td>
+                    <td>{{ avg }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No students added yet.</p>
+    {% endif %}
+</body>
+</html>

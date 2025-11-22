@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students</title>
+</head>
+<body>
+    <h1>Students</h1>
+
+    <form method="POST">
+        <input type="text" name="student_name" placeholder="Add student name">
+        <button type="submit">Add Student</button>
+    </form>
+
+    <h2>Add Grade</h2>
+    <form action="/add_grade" method="POST">
+        <select name="student">
+            {% for s in students %}
+                <option value="{{ s }}">{{ s }}</option>
+            {% endfor %}
+        </select>
+        <input type="number" name="grade" placeholder="Grade">
+        <button type="submit">Add</button>
+    </form>
+
+    <h2>Student Grades</h2>
+    {% if students %}
+        <table border="1">
+            <tr><th>Name</th><th>Grades</th></tr>
+            {% for s in students %}
+                <tr>
+                    <td>{{ s }}</td>
+                    <td>{{ grades[s] }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No students added yet.</p>
+    {% endif %}
+
+</body>
+</html>

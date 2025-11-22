@@ -1,0 +1,8 @@
+version: "3.9"
+
+services:
+  gradebook:
+    build: .
+    ports:
+      - "5001:5000"
+    container_name: gradebook-app
